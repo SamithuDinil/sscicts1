@@ -304,11 +304,19 @@ export const nav = [
 ];
 
 export const rinzler = {
-  hero: { src: "/images/rinzler/hero.png", width: 1200, height: 3120 },
-  stand: { src: "/images/rinzler/stand.png", width: 1200, height: 3120 },
-  fight: { src: "/images/rinzler/fight.png", width: 1200, height: 1480 },
-  run: { src: "/images/rinzler/run.png", width: 1200, height: 1560 },
+  hero: { src: "/images/rinzler/hero.png", width: 457, height: 947 },
+  stand: { src: "/images/rinzler/stand.png", width: 457, height: 947 },
+  run: { src: "/images/rinzler/run.png", width: 1156, height: 973 },
+  hack: { src: "/images/rinzler/hack.png", width: 1145, height: 1023 },
+  bike: { src: "/images/rinzler/bike.png", width: 955, height: 962 },
 };
+
+export function rinzlerFor(id: string) {
+  if (id === "inter-web") return rinzler.hack;
+  if (id === "inter-graphic") return rinzler.bike;
+  if (id === "inter-minecraft" || id === "inter-video") return rinzler.run;
+  return rinzler.stand;
+}
 
 export const faqs = [
   {

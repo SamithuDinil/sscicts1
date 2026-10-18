@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { arenas, rinzler } from "@/lib/data";
+import { arenas, rinzlerFor } from "@/lib/data";
 import RinzlerImage from "./RinzlerImage";
 import { useApp } from "./Providers";
 import { ArenaIcon, Button, Heading, Magnetic, Tilt } from "./ui";
@@ -72,16 +72,10 @@ export default function Arenas() {
             <div data-arena-avatar className="relative mb-10 h-[80svh]">
               <RinzlerImage
                 key={current.id}
-                art={
-                  current.category === "inter"
-                    ? current.id.includes("minecraft") || current.id.includes("video")
-                      ? rinzler.run
-                      : rinzler.fight
-                    : rinzler.stand
-                }
+                art={rinzlerFor(current.id)}
                 alt="Rinzler"
                 sizes="60vh"
-                className="h-full w-auto max-w-none object-contain object-bottom transition-all duration-700 ease-out animate-arena-in"
+                className="h-full w-auto max-w-[38vw] object-contain object-bottom transition-all duration-700 ease-out animate-arena-in"
                 style={{ filter: `drop-shadow(0 0 50px ${current.color}88) drop-shadow(0 0 4px ${current.color})` }}
               />
               <div className="absolute -top-2 -left-8 h-10 w-10 border-t-2 border-l-2 transition-colors duration-700" style={{ borderColor: current.color }} />
