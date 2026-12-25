@@ -55,20 +55,16 @@ export const arenas: Arena[] = [
     category: "inter",
   },
   {
-    id: "inter-minecraft",
-    name: "Gaming — Minecraft",
-    short: "Minecraft",
+    id: "inter-quiz",
+    name: "Quiz Competition",
+    short: "Quiz",
     blurb:
-      "Come show your creativity by crafting in a world full of chaos and dreams. Build, survive and innovate in Minecraft.",
-    details: [
-      "Inter-school",
-      "Creative builds & survival",
-      "Show skill, imagination & teamwork",
-    ],
+      "Test your ICT and general knowledge against other schools. Think fast, answer sharp and take the title.",
+    details: ["Inter-school", "ICT & general knowledge", "Speed and accuracy"],
     color: "#3ddc97",
     date: null,
     status: "Registration open soon",
-    icon: "gamepad",
+    icon: "brain",
     category: "inter",
   },
   // Intra-school
@@ -304,17 +300,17 @@ export const nav = [
 ];
 
 export const rinzler = {
-  hero: { src: "/images/rinzler/hero.png", width: 457, height: 947 },
-  stand: { src: "/images/rinzler/stand.png", width: 457, height: 947 },
-  run: { src: "/images/rinzler/run.png", width: 1156, height: 973 },
-  hack: { src: "/images/rinzler/hack.png", width: 1145, height: 1023 },
-  bike: { src: "/images/rinzler/bike.png", width: 955, height: 962 },
+  hero: { src: "/images/rinzler/hero.webp", width: 457, height: 947 },
+  stand: { src: "/images/rinzler/stand.webp", width: 457, height: 947 },
+  run: { src: "/images/rinzler/run.webp", width: 1156, height: 973 },
+  hack: { src: "/images/rinzler/hack.webp", width: 1145, height: 1023 },
+  bike: { src: "/images/rinzler/bike.webp", width: 955, height: 962 },
 };
 
 export function rinzlerFor(id: string) {
   if (id === "inter-web") return rinzler.hack;
   if (id === "inter-graphic") return rinzler.bike;
-  if (id === "inter-minecraft" || id === "inter-video") return rinzler.run;
+  if (id === "inter-quiz" || id === "inter-video") return rinzler.run;
   return rinzler.stand;
 }
 
@@ -329,7 +325,7 @@ export const faqs = [
   },
   {
     q: "Which competitions are running?",
-    a: "Inter-school: Video Editing, Web Designing, Graphic Designing and Gaming (Minecraft). Intra-school: Video Editing, Word Advertisement Making, AI Advertisement Making and Graphic Designing.",
+    a: "Inter-school: Video Editing, Web Designing, Graphic Designing and a Quiz Competition. Intra-school: Video Editing, Word Advertisement Making, AI Advertisement Making and Graphic Designing.",
   },
   {
     q: "When do the competitions and Cypher ’27 take place?",

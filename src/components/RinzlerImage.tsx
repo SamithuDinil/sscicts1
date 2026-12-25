@@ -36,7 +36,7 @@ export default function RinzlerImage({
         width={art.width}
         height={art.height}
         sizes={sizes}
-        quality={100}
+        quality={75}
         priority={priority}
         onLoad={() => setState("ok")}
         onError={() => setState("missing")}

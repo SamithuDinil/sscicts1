@@ -10,15 +10,17 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import Preloader from "./Preloader";
 import Cursor from "./Cursor";
 import ScrollProgress from "./ScrollProgress";
-import RegisterModal from "./RegisterModal";
-import CommandPalette from "./CommandPalette";
 import BackToTop from "./BackToTop";
 import Toast from "./Toast";
+
+const RegisterModal = dynamic(() => import("./RegisterModal"), { ssr: false });
+const CommandPalette = dynamic(() => import("./CommandPalette"), { ssr: false });
 
 type Theme = "dark" | "light";
 
@@ -88,7 +90,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    if (reduced || window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
     lenisRef.current = lenis;
@@ -177,6 +179,13 @@ export default function Providers({ children }: { children: ReactNode }) {
 
   const openRegister = useCallback((arenaId?: string) => setRegister({ open: true, arenaId }), []);
 
+  const closeRegister = useCallback(() => setRegister((state) => ({ ...state, open: false })), []);
+
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse)").matches || sessionStorage.getItem("sscicts-intro")) setReady(true);
+    else sessionStorage.setItem("sscicts-intro", "1");
+  }, []);
+
   const value = useMemo(
     () => ({ ready, theme, toggleTheme, openRegister, openPalette, notify, scrollTo, lock }),
     [ready, theme, toggleTheme, openRegister, openPalette, notify, scrollTo, lock],
@@ -188,13 +197,9 @@ export default function Providers({ children }: { children: ReactNode }) {
       <ScrollProgress />
       <BackToTop />
       <Toast message={toast} />
-      <CommandPalette open={paletteOpen} onClose={closePalette} />
+      {paletteOpen && <CommandPalette open onClose={closePalette} />}
       <Cursor />
-      <RegisterModal
-        open={register.open}
-        arenaId={register.arenaId}
-        onClose={() => setRegister((state) => ({ ...state, open: false }))}
-      />
+      {register.open && <RegisterModal open arenaId={register.arenaId} onClose={closeRegister} />}
       {!ready && <Preloader onDone={onReady} />}
     </Ctx.Provider>
   );

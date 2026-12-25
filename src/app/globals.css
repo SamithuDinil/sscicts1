@@ -539,3 +539,29 @@ body {
     animation: none;
   }
 }
+
+@media (pointer: coarse) {
+  #preloader {
+    display: none;
+  }
+  .noise::after {
+    display: none;
+  }
+  .glass,
+  .cyber-card,
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .cyber-card {
+    background-color: var(--panel);
+    will-change: auto;
+  }
+  [class*="blur-[1"] {
+    display: none;
+  }
+  .animate-rim-light,
+  .animate-soft-pulse {
+    animation: none;
+  }
+}

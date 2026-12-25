@@ -4,7 +4,6 @@ import "@fontsource/chakra-petch/600.css";
 import "@fontsource/chakra-petch/700.css";
 import "@fontsource-variable/hanken-grotesk";
 import "./globals.css";
-import Providers from "@/components/Providers";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sscicts.vercel.app";
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "SSCICTS · Cypher ’27 | Sri Sumangala College ICT Society", template: "%s | SSCICTS" },
   description:
-    "Cypher ’27 — Inter-school & Intra-school competitions: Video Editing, Web Designing, Graphic Designing, Minecraft, Word Ads & AI Ads. Register on this site.",
+    "Cypher ’27 — Inter-school & Intra-school competitions: Video Editing, Web Designing, Graphic Designing, Quiz, Word Ads & AI Ads. Register on this site.",
   icons: { icon: "/logo.png", apple: "/logo.png" },
   openGraph: {
     title: "SSCICTS · Cypher ’27 | Choose your arena",
@@ -41,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{"#preloader{display:none!important}"}</style>
         </noscript>
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

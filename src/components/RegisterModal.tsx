@@ -5,6 +5,7 @@ import { CheckCircle2, X } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { arenas } from "@/lib/data";
 import { sendMail } from "@/lib/mail";
+import { dbReady, saveRegistration } from "@/lib/db";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -20,10 +21,12 @@ export default function RegisterModal({
   const panel = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [selected, setSelected] = useState(arenas[0].id);
+  const [phoneError, setPhoneError] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setStatus("idle");
+    setPhoneError(false);
     setSelected(arenaId ?? arenas[0].id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const previous = document.activeElement as HTMLElement | null;
@@ -32,7 +35,9 @@ export default function RegisterModal({
       gsap.from("[data-backdrop]", { opacity: 0, duration: 0.3 });
       gsap.from(panel.current, { y: 60, opacity: 0, scale: 0.96, duration: 0.6, ease: "power4.out" });
     });
-    const focusTimer = window.setTimeout(() => panel.current?.querySelector<HTMLElement>("input")?.focus(), 80);
+    const focusTimer = window.setTimeout(() => {
+      if (window.matchMedia("(pointer: fine)").matches) panel.current?.querySelector<HTMLElement>("input")?.focus();
+    }, 80);
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -67,17 +72,42 @@ export default function RegisterModal({
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+    const phone = text("phone").replace(/[\s-]/g, "");
+    if (!/^(\+94|0)7\d{8}$/.test(phone)) {
+      setPhoneError(true);
+      return;
+    }
+    setPhoneError(false);
     setStatus("sending");
-    try {
-      await sendMail({
-        name: String(data.get("name")),
-        email: String(data.get("email")),
+    const entry = {
+      name: text("name"),
+      phone,
+      email: text("email"),
+      grade: text("grade"),
+      school: arena.category === "inter" ? text("school") : "Sri Sumangala College",
+      competition: arena.id,
+      notes: text("notes"),
+    };
+    const mail = () =>
+      sendMail({
+        name: entry.name,
+        email: entry.email,
         message: [
-          `Competition registration: ${arena.name}`,
-          `Grade / class: ${data.get("grade")}`,
-          `Notes: ${data.get("notes") || "None"}`,
+          `Competition registration: ${arena.name} (${arena.category})`,
+          `Mobile: ${entry.phone}`,
+          `School: ${entry.school}`,
+          `Grade / class: ${entry.grade}`,
+          `Notes: ${entry.notes || "None"}`,
         ].join("\n"),
       });
+    try {
+      if (dbReady) {
+        await saveRegistration(entry);
+        mail().catch(() => {});
+      } else {
+        await mail();
+      }
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -108,7 +138,7 @@ export default function RegisterModal({
             <CheckCircle2 className="mx-auto h-14 w-14 text-emerald" />
             <h2 className="mt-6 font-display text-3xl font-bold tracking-tight">You are registered</h2>
             <p className="mt-3 text-lg text-mute">
-              We received your registration for {arena.name}. Check your inbox for confirmation.
+              We received your registration for {arena.name}.
             </p>
             <button
               onClick={onClose}
@@ -158,21 +188,32 @@ export default function RegisterModal({
 
             <label className="grid gap-2 text-sm text-mute">
               Full name
-              <input name="name" required autoComplete="name" className={field} placeholder="Your name" />
+              <input name="name" required maxLength={100} autoComplete="name" className={field} placeholder="Your name" />
             </label>
+            <label className="grid gap-2 text-sm text-mute">
+              Mobile number
+              <input name="phone" type="tel" inputMode="tel" required autoComplete="tel" maxLength={16} className={field} placeholder="07X XXX XXXX" aria-invalid={phoneError} />
+              {phoneError && <span className="text-red-400" role="alert">Enter a valid mobile number, like 0771234567.</span>}
+            </label>
+            {arena.category === "inter" && (
+              <label className="grid gap-2 text-sm text-mute">
+                School
+                <input name="school" required maxLength={120} className={field} placeholder="Your school name" />
+              </label>
+            )}
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm text-mute">
                 Email
-                <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@example.com" />
+                <input name="email" type="email" required maxLength={120} autoComplete="email" className={field} placeholder="you@example.com" />
               </label>
               <label className="grid gap-2 text-sm text-mute">
                 Grade and class
-                <input name="grade" required className={field} placeholder="Grade 10 B" />
+                <input name="grade" required maxLength={30} className={field} placeholder="Grade 10 B" />
               </label>
             </div>
             <label className="grid gap-2 text-sm text-mute">
               Notes (optional)
-              <textarea name="notes" rows={3} className={field} placeholder="Anything we should know?" />
+              <textarea name="notes" maxLength={500} rows={3} className={field} placeholder="Anything we should know?" />
             </label>
 
             <button

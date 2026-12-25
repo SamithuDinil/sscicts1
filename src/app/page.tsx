@@ -1,3 +1,4 @@
+import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
@@ -37,7 +38,7 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <>
+    <Providers>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
       <main>
@@ -53,6 +54,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </Providers>
   );
 }

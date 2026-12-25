@@ -98,7 +98,7 @@ export default function Hero() {
                   className="h-full w-auto max-w-none object-contain object-bottom opacity-60 sm:opacity-90 drop-shadow-[0_0_50px_rgba(255,159,28,0.45)] lg:opacity-100 animate-rim-light"
                   renderMask={(src) => (
                     <div
-                      className="absolute inset-0"
+                      className="absolute inset-0 hidden sm:block"
                       style={{
                         maskImage: `url(${src})`,
                         WebkitMaskImage: `url(${src})`,
@@ -151,7 +151,7 @@ export default function Hero() {
             </span>
           </h1>
           <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">
-            Inter-school &amp; Intra-school competitions — Video Editing, Web Design, Graphic Design, Minecraft, Word Ads &amp; AI Ads. Register on this site.
+            Inter-school &amp; Intra-school competitions — Video Editing, Web Design, Graphic Design, Quiz, Word Ads &amp; AI Ads. Register on this site.
           </p>
           <div data-fade className="mt-10 flex flex-wrap items-center gap-4">
             <Magnetic>
