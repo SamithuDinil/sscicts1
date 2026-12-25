@@ -6,8 +6,6 @@ import { gsap } from "@/lib/gsap";
 import { rinzler } from "@/lib/data";
 import RinzlerImage from "./RinzlerImage";
 import { useApp } from "./Providers";
-import Countdown from "./Countdown";
-import EventActions from "./EventActions";
 import { Button, Magnetic } from "./ui";
 
 export default function Hero() {
@@ -160,12 +158,6 @@ export default function Hero() {
             <Magnetic>
               <Button href="#arenas" variant="ghost">See the arenas</Button>
             </Magnetic>
-          </div>
-          <div data-fade className="mt-12">
-            <Countdown />
-            <div className="mt-5">
-              <EventActions />
-            </div>
           </div>
         </div>
       </div>
